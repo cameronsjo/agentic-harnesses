@@ -26,6 +26,8 @@ All notable changes to this project are documented here. Format loosely follows
 
 ### Changed
 
+- **Artificer 2.0 look** — Larger titles, body text out of the code font, lines instead of boxes, and no colored left edges. Needs the Artificer 2.0 release. Also adds the two web fonts the site has been missing since Artificer 0.28.
+
 - **Removed the remaining sidenav-button CSS shim.** Artificer's native button grammar now owns its font, pointer-aware hover, focus, and current-item styling. Hamburger and shell shims had already been retired.
 - **Visualizer facelift on Artificer 0.27.0** (from 0.24.2; no breaking changes in that range):
   - Content lines up with the sidenav. Since 0.24, `.app-shell__content` is a bleed grid with a 24px gutter on each side. `.stack`'s `gap` added a 24px column gap on top. Inside the already-padded `.app` container, that left 72px between the rail and the content on desktop and cost 48px of the phone column. Both are zeroed locally.

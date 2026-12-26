@@ -121,7 +121,7 @@ export function ScenarioCompare({ scenarioId, onScenarioChange }: Props) {
             ‹
           </button>
         )}
-        <div className="compare-grid" ref={gridRef}>
+        <div className="compare-grid" ref={gridRef} tabIndex={0} role="group" aria-label="Harnesses, side by side">
         {columns.map(({ spec, sc }) => {
           // Each harness clamps the global step to its own scenario length, then holds at its terminal.
           const local = Math.min(step, sc.steps.length - 1)

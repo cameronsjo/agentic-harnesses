@@ -1,10 +1,23 @@
 /* App layout on top of the Artificer design system (artificer.css supplies tokens + .btn/.cluster/.dot/.theme-toggle). */
 
+/* Artificer 2.0: lines group things, not boxes. Titles and prose use the body
+   face, labels the interface face, and mono is kept for data: paths, code, ids
+   and numbers. */
+:is(h1, h2, h3):not(.t-display) {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+}
+
+/* Menu labels are interface text. The menu's buttons inherit this. */
+.sidenav {
+  font-family: var(--font-interface);
 }
 
 /* Width, centering, inline padding come from .container--lg; keep only the
@@ -19,17 +32,6 @@ body {
   padding-right: max(var(--s-lg), env(safe-area-inset-right));
 }
 
-/* ---- theme toggle: topbar vs. drawer footer ---- */
-/* Below the tablet breakpoint the topbar collapses to the hamburger, so its
-   theme toggle copy hides in favor of the drawer-footer instance (mirrors
-   upstream Artificer's #17 drawer-footer pattern). Both instances share
-   data-theme-toggle, so artificer-theme.js keeps them in sync regardless of
-   which one is visible. */
-@media (max-width: 800px) {
-  .topbar-theme-toggle {
-    display: none;
-  }
-}
 /* ---- appbar + intro band ---- */
 /* The appbar's contained-padding + static-position overrides (#83, #84) are
    retired: v0.18 ships `.appbar--contained` and `.appbar--static`, applied on the
@@ -47,19 +49,22 @@ body {
 .intro {
   margin-block: var(--s-lg) var(--s-xl);
 }
-/* .lede is the page <h1> (App.tsx). Reset the browser/Artificer heading
-   face, size, and weight so it keeps reading as the body-lg sentence it is;
-   the bold anchor words carry the emphasis. */
-.lede {
+.intro h1 {
   margin: 0;
+}
+.lede {
   max-width: 64ch;
-  font-family: inherit;
-  font-weight: 400;
-  letter-spacing: normal;
+  margin: var(--s-md) 0 0;
 }
 .masthead-meta {
-  gap: var(--s-xs);
-  margin-top: var(--s-xs);
+  margin: var(--s-sm) 0 0;
+  color: var(--fg-secondary);
+  font-size: var(--t-label-md-size);
+}
+
+/* Clear of the footer's last line. */
+.colophon .theme-switch {
+  margin-top: var(--s-lg);
 }
 
 /* ---- app shell ----
@@ -100,10 +105,10 @@ body {
 /* Inactive pills are .btn--ghost (transparent, fg-secondary). The active one
    reads as selected with a gold underline over the faint raised bg — enough. */
 .tab {
+  padding-inline: var(--s-sm);
   border-radius: var(--radius-sm);
 }
 .tab--active {
-  background: var(--bg-raised);
   color: var(--fg);
   box-shadow: inset 0 -2px 0 var(--accent);
 }
@@ -111,10 +116,6 @@ body {
 /* ---- legend ---- */
 .legend {
   gap: var(--s-md);
-  padding: var(--s-sm) var(--s-md);
-  background: var(--bg-raised);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
   color: var(--fg-secondary);
 }
 .legend-item {
@@ -137,6 +138,7 @@ body {
   color: var(--fg-secondary);
   font-size: var(--t-body-md-size);
   margin-left: var(--s-sm);
+  font-family: var(--font-mono);
 }
 /* "turn complete" caption — content, not chrome. Sits by the step counter and
    shimmers once (Whimsy.celebrate adds .whimsy) when playback reaches the
@@ -276,12 +278,10 @@ body {
   flex: 0 0 290px;
   transition: border-color var(--dur-fast) var(--ease);
 }
-/* `card--success` isn't in the vendored system (only active/attention/urgent),
-   so the "done" state reuses the system's own card-variant grammar:
-   gold/rose/vermillion → success, via a left rule on var(--bg). */
+/* A finished column is ringed in the success color, like .card--success. */
 .compare-col--done {
   background: var(--bg);
-  border-left: 2px solid var(--success);
+  border-color: var(--success);
 }
 /* Single view renders the loop graph at full size (the graph pane scrolls if
    needed); in the four-up compare columns the graph scales down to fit. */
@@ -327,10 +327,8 @@ body {
 }
 .lang-badge {
   font-size: var(--t-label-sm-size);
-  padding: 2px 8px;
-  border-radius: var(--radius-sm);
-  background: var(--steel-fill);
-  color: var(--fg);
+  font-family: var(--font-interface);
+  color: var(--fg-secondary);
 }
 .loop-style {
   font-size: var(--t-label-sm-size);
@@ -372,6 +370,7 @@ body {
   color: var(--accent);
   font-size: var(--t-body-md-size);
   text-decoration: none;
+  font-family: var(--font-mono);
 }
 .repo-link:hover {
   text-decoration: underline;
@@ -404,8 +403,8 @@ a.anchor:hover {
 }
 
 /* Loop-graph node label — rendered in a foreignObject (see LoopGraph) so text
-   wraps inside the box instead of spilling past it. Centered both axes; the left
-   pad clears the 6px kind-color chip. pointer-events:none so clicks fall through
+   wraps inside the box instead of spilling past it. Centered both axes; the top
+   pad clears the kind-color strip. pointer-events:none so clicks fall through
    to the node <g> (hooks view). overflow-wrap breaks long unbroken identifiers. */
 .loop-node-label {
   box-sizing: border-box;
@@ -415,7 +414,7 @@ a.anchor:hover {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 2px 11px 2px 14px;
+  padding: 4px 11px 2px;
   font-family: var(--font-mono);
   /* label-sm tier (12px) — bound to the token so the foreignObject node label
      tracks the type scale; overflow-wrap below handles long identifiers. */
@@ -499,10 +498,6 @@ a.anchor:hover {
   padding: var(--s-sm) var(--s-sm) var(--s-sm) var(--s-md);
   border-bottom: 1px solid var(--border);
 }
-.graph-modal__title {
-  font-family: var(--font-mono);
-  font-weight: 700;
-}
 /* The ghost close button defaults to fg-secondary on transparent — too faint to
    spot in the corner. Give it full-contrast at rest (hover still raises the bg). */
 .graph-modal__bar .btn--icon {
@@ -579,9 +574,8 @@ a.anchor:hover {
 .node-kind {
   font-size: var(--t-label-sm-size);
   color: var(--fg-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   margin-bottom: var(--s-sm);
+  font-family: var(--font-interface);
 }
 .node-note,
 .scenario-note {
@@ -590,10 +584,6 @@ a.anchor:hover {
   font-size: var(--t-body-md-size);
   line-height: 1.5;
   margin: 0;
-}
-.scenario-note {
-  padding-left: var(--s-md);
-  border-left: 2px solid var(--border);
 }
 
 /* ---- shared bits ---- */
@@ -616,8 +606,7 @@ a.anchor:hover {
   text-align: center;
 }
 /* Standalone prose pages (#about / #disclosure): a centered reading column inside
-   the tool surface. Body text escapes the .surface-tool mono trap via the `.t-*`
-   type classes (sans on a tool surface); this just owns the measure + rhythm. */
+   the app. This only sets the measure and rhythm. */
 .prose-page {
   max-width: var(--editorial-measure, 66ch);
   margin-inline: auto;
@@ -735,10 +724,9 @@ a.anchor:hover {
 }
 .wire-col-head {
   font-size: var(--t-label-sm-size);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--fg-secondary);
   margin-bottom: 4px;
+  font-family: var(--font-interface);
 }
 .wire-block {
   display: flex;
@@ -749,16 +737,16 @@ a.anchor:hover {
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--dia-node-bg);
-  border-left: 4px solid var(--steel);
+  border-top: 3px solid var(--steel);
   transition: opacity var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
-.wire-system { border-left-color: var(--accent); }
-.wire-tools { border-left-color: var(--attention); }
-.wire-memory { border-left-color: var(--brand-purple); }
-.wire-messages { border-left-color: var(--steel); }
-.wire-text { border-left-color: var(--accent); }
-.wire-tool_use { border-left-color: var(--attention); }
-.wire-tool_result { border-left-color: var(--success); }
+.wire-system { border-top-color: var(--accent); }
+.wire-tools { border-top-color: var(--attention); }
+.wire-memory { border-top-color: var(--brand-purple); }
+.wire-messages { border-top-color: var(--steel); }
+.wire-text { border-top-color: var(--accent); }
+.wire-tool_use { border-top-color: var(--attention); }
+.wire-tool_result { border-top-color: var(--success); }
 .wire-label {
   font-size: var(--t-label-md-size);
 }
@@ -866,7 +854,7 @@ a.anchor:hover {
   color: var(--fg);
 }
 .tline--comment .tline-text {
-  color: var(--fg-disabled);
+  color: var(--fg-secondary);
 }
 .tline--cmd .tline-text {
   color: var(--accent-bright);
@@ -874,7 +862,6 @@ a.anchor:hover {
 .tline--body .tline-text {
   color: var(--fg-secondary);
   background: var(--bg-raised);
-  border-left: 3px solid var(--attention);
   padding: 8px 10px;
   border-radius: var(--radius-sm);
   margin: 4px 0;

@@ -1,5 +1,25 @@
 # Artificer adaptations
 
+## 2026-12-26 · Artificer 2.0 look (unreleased)
+
+Artificer 2.0 is merged upstream but not on npm yet, so `package.json` still
+pins the current version. **Bump it to 2.0 before merging.**
+
+- The theme button left the bar. `.theme-switch` (Dark, Light, Auto) closes the
+  footer and the phone menu.
+- The intro is a `.t-display` title with one sentence under it. The words are the
+  same. The three badges are one plain line.
+- `.surface-tool` is gone from the app root, so prose and labels leave mono; mono
+  stays for diagram labels, code, paths and step counts.
+- Lost: the box around the color key, uppercase labels, language badges, and every
+  colored left edge. Diagram steps and wire blocks carry their color along the top.
+- **Two missing fonts.** 0.28 changed the fonts the CSS loads, but this repo still
+  committed only the old files, so the live site has been using a fallback system
+  font. Bricolage Grotesque, Recursive and the JetBrains Mono block glyphs are now
+  in `site/public/artificer/assets/fonts/`.
+- Also fixed, from an axe scan: the intro is a labelled section, the comparison row
+  can be scrolled by keyboard, and the terminal's comment text is readable.
+
 ## 2026-10-14 — Remaining sidenav button shim retired (#19)
 
 Artificer 0.27.0 already ships the SPA button form of its sidenav grammar
