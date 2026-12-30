@@ -1,9 +1,7 @@
 /**
  * The standalone About page (route `#about`): provenance + methodology prose,
  * seeded from docs/methodology.md. Reached from the footer; rendered in <main>
- * in place of the harness chrome (App.tsx useRoute). Prose escapes the
- * .surface-tool mono trap via the `.t-*` type classes (sans even on a tool
- * surface — see docs/artificer-spa-consumer-brief.md).
+ * in place of the harness chrome (App.tsx useRoute).
  */
 const METHODOLOGY_URL =
   'https://github.com/cameronsjo/agentic-harnesses/blob/main/docs/methodology.md'
@@ -12,7 +10,7 @@ export function AboutView() {
   return (
     <article className="prose-page stack stack--lg" aria-labelledby="about-title">
       <header className="stack stack--xs">
-        <h1 id="about-title" className="t-headline-lg">
+        <h1 id="about-title" className="t-display">
           About
         </h1>
         <p className="t-body-lg">

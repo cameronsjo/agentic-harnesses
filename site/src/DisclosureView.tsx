@@ -3,14 +3,13 @@
  * partisan-bias statement (the old footer's "Disclosure" tier) plus the legal
  * fine print (no affiliation, the Code Puppy conflict note, trademark ownership).
  * Reached from the footer; rendered in <main> in place of the harness chrome
- * (App.tsx useRoute). Prose uses the `.t-*` type classes to read as sans on the
- * .surface-tool mono surface.
+ * (App.tsx useRoute).
  */
 export function DisclosureView() {
   return (
     <article className="prose-page stack stack--lg" aria-labelledby="disclosure-title">
       <header className="stack stack--xs">
-        <h1 id="disclosure-title" className="t-headline-lg">
+        <h1 id="disclosure-title" className="t-display">
           Disclosure
         </h1>
         <p className="t-body-lg">

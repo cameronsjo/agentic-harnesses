@@ -6,7 +6,6 @@ import {
   NavDrawer,
   SideNav,
   SideNavFooter,
-  ThemeToggle,
   type SideNavGroup,
 } from '@cameronsjo/artificer/react'
 import { specs } from './data'
@@ -179,7 +178,7 @@ export function App() {
   }
 
   return (
-    <div className="app container container--lg surface-tool">
+    <div className="app container container--lg">
       <a
         className="skip-link"
         href="#main"
@@ -211,11 +210,6 @@ export function App() {
         contained
         sticky={false}
         menu={{ controls: 'nav-drawer', open: navOpen, onClick: () => setNavOpen((v) => !v) }}
-        actions={
-          // Hidden <=800px — the drawer footer below is the mobile home for
-          // this control (matches upstream Artificer's #17 pattern).
-          <ThemeToggle inline className="topbar-theme-toggle" />
-        }
       />
 
       {route ? (
@@ -224,20 +218,16 @@ export function App() {
         <main id="main">{route === 'about' ? <AboutView /> : <DisclosureView />}</main>
       ) : (
         <>
-          <section className="intro stack stack--sm">
-            {/* The page's one <h1>: the lede is what the page is about. Styled as
-                body text by .lede, not as a headline. */}
-            <h1 className="lede t-body-lg">
-              Coding agents, one <b className="anchor">loop</b> apiece. See how each harness{' '}
+          <section className="intro stack stack--sm" aria-labelledby="page-title">
+            <h1 id="page-title" className="t-display">Coding agents, one loop apiece.</h1>
+            <p className="lede t-body-lg">
+              See how each harness{' '}
               <b className="anchor">runs a turn</b>, <b className="anchor">dispatches tools</b>, and{' '}
               <b className="anchor">gates the dangerous ones</b> — all{' '}
               <b className="anchor">reconstructed from pinned source</b>.
-            </h1>
-            <div className="masthead-meta cluster" aria-label="About this build">
-              <span className="badge badge--ghost">v1</span>
-              <span className="badge badge--ghost">{specs.length} harnesses</span>
-              <span className="badge badge--ghost">source-pinned</span>
-            </div>
+            </p>
+            {/* Plain words, not badges: a badge marks an exception. */}
+            <p className="masthead-meta">v1 · {specs.length} harnesses · source-pinned</p>
           </section>
 
           <AppShell rail="200px" gap="var(--s-lg)">
@@ -320,7 +310,7 @@ export function App() {
       )}
 
       <NavDrawer open={navOpen} onClose={() => setNavOpen(false)} id="nav-drawer" label="Harnesses">
-        <SideNav groups={harnessGroups(harness, selectHarness)} footer={<SideNavFooter />} />
+        <SideNav groups={harnessGroups(harness, selectHarness)} footer={<SideNavFooter><ThemeSwitch /></SideNavFooter>} />
       </NavDrawer>
 
       <AppFooter />
@@ -375,8 +365,15 @@ function AppFooter() {
           </a>
         </nav>
       </div>
+      <ThemeSwitch />
     </footer>
   )
+}
+
+/** Dark, Light and Auto. artificer-theme.js fills the empty element and keeps
+    every copy in step, so React must leave it childless. */
+function ThemeSwitch() {
+  return <div className="theme-switch" data-theme-switch="" />
 }
 
 function Legend() {

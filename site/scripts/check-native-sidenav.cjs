@@ -52,11 +52,13 @@ const knownBadShim = readFileSync(path.join(__dirname, 'fixtures/sidenav-button-
         const rect = el.getBoundingClientRect();
         return { font: computed.fontFamily, inheritedFont: parent.fontFamily,
           height: rect.height, width: rect.width, color: computed.color,
-          accent: computed.getPropertyValue('--accent').trim(), shadow: computed.boxShadow };
+          accent: computed.getPropertyValue('--accent').trim(),
+          line: getComputedStyle(el.querySelector('.label')).textDecorationLine };
       });
       assert.equal(style.font, style.inheritedFont, 'Native button font must inherit from navigation');
       assert(style.height >= 44);
-      assert.notEqual(style.shadow, 'none');
+      // Artificer 2.0 marks the current item with a gold line under its label.
+      assert.equal(style.line, 'underline');
       await buttons.first().focus();
       assert(await buttons.first().evaluate(el => parseFloat(getComputedStyle(el).outlineWidth) > 0));
       await nav.getByRole('button', { name: 'Claude Code', exact: true }).click();
